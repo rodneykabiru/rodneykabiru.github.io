@@ -1,5 +1,5 @@
 ---
-title: "Writing"
+title: "Field Notes"
 description: "Postmortems, detection ideas, and field notes."
 ---
 

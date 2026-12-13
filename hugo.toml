@@ -2,7 +2,7 @@
 # or let .github/workflows/hugo.yml pass --baseURL automatically on GitHub Actions.
 baseURL = 'https://rodneykabiru.github.io/'
 locale = 'en-us'
-title = 'Rodney080 — Security Notes'
+title = 'rodney080 — security notes'
 theme = 'ananke'
 
 enableRobotsTXT = true
@@ -62,7 +62,7 @@ summaryLength = 35
 
 [menus]
   [[menus.main]]
-    name = 'Writing'
+    name = 'Field Notes'
     pageRef = '/posts'
     weight = 10
 
