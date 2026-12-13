@@ -1,4 +1,19 @@
 {{- $defaultTheme := site.Params.dossier.default_theme | default "dark" -}}
+{{- if or .Params.private .Params.no_ai -}}
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noai, noimageai">
+<meta name="GPTBot" content="noindex, nofollow, noai">
+<meta name="Google-Extended" content="noindex, nofollow, noai">
+<meta name="CCBot" content="noindex, nofollow, noai">
+<meta name="ClaudeBot" content="noindex, nofollow, noai">
+<meta name="anthropic-ai" content="noindex, nofollow, noai">
+<meta name="PerplexityBot" content="noindex, nofollow, noai">
+<meta name="Bytespider" content="noindex, nofollow, noai">
+<meta name="Meta-ExternalAgent" content="noindex, nofollow, noai">
+<meta name="Applebot-Extended" content="noindex, nofollow, noai">
+<meta name="OAI-SearchBot" content="noindex, nofollow, noai">
+{{- else -}}
+<meta name="robots" content="noai, noimageai">
+{{- end -}}
 <script>
   (function () {
     try {

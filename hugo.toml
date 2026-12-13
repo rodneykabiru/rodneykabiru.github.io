@@ -75,6 +75,11 @@ summaryLength = 35
     weight = 20
 
   [[menus.main]]
-    name = 'Redaction Policy'
+    name = 'About Me'
     pageRef = '/about'
     weight = 30
+
+  [[menus.main]]
+    name = 'Redaction Policy'
+    pageRef = '/policy'
+    weight = 40

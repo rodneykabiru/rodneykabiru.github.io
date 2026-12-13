@@ -1,30 +1,43 @@
 ---
-title: "Redaction Policy & Publishing Protocol"
-description: "How sensitive data is scrubbed, verified, and rendered before anything reaches GitHub Pages."
-case_id: "POLICY-001"
+title: "About // rodney080"
+description: "Skills, security operations focus, and redacted operator profile for rodney080."
+author: "rodney080"
+case_id: "DOSSIER-080"
 clearance: "TLP:CLEAR"
-redaction_level: "POLICY"
-scope: "Publication Governance"
+redaction_level: "MAXIMUM"
+scope: "Operator Capabilities"
+private: true
+no_ai: true
+sitemap:
+  disable: true
 ---
 
-{{< redacted-note title="ZERO-LEAK GUARANTEE" >}}
-Redactions on this site are **non-reversible**. Nothing hidden behind a FOIA black bar exists in the HTML source, Markdown repository, or Git history.
+{{< redacted-note title="IDENTITY & PRIVACY NOTICE" >}}
+Handle: **rodney080** · Full Name: [REDACTED: FULL_NAME] · Employers: [REDACTED: EMPLOYER_HISTORY] · Location: [REDACTED: LOCATION] · Contact: [REDACTED: CONTACT_DETAILS]
 {{< /redacted-note >}}
 
-## What Gets Redacted
+I am **rodney080**, a cybersecurity practitioner focused on **Security Operations, Threat Detection, Identity & Access Management (IAM), Incident Response, and Application Security**. Everything published here reflects hands-on defensive engineering, operational hardening, and sanitized field notes.
 
-Before an article is committed or deployed, the following classes of operational data are replaced with labeled placeholders:
+## Core Capabilities
 
-- **Entity & Client Identifiers** — replaced with `{{</* redact label="CLIENT_ORG" width="12ch" */>}}` or `[REDACTED: CLIENT_ORG]`.
-- **Network & Host Artifacts** — internal hostnames, RFC 1918 addresses, and routing tables are scrubbed.
-- **Credentials & Tokens** — API keys, private keys, and session tokens are stripped and verified by the pre-publish scanner.
-- **Log Excerpts** — multi-line sensitive payloads are omitted using `redact-block` containers with a stated reason.
+- **Security Operations & Incident Response (DFIR):** Alert triage, log analysis, threat hunting, containment, eradication, remediation, and standardizing incident response playbooks.
+- **Detection Engineering & Threat Intelligence:** Designing and tuning SIEM, XDR/EDR, and email security detection rules; mapping attacker TTPs to MITRE ATT&CK; validating IOCs; and reducing false positives.
+- **Identity & Access Management (IAM / PAM):** User access reviews, RBAC validation, least-privilege enforcement, privileged account monitoring, segregation-of-duties (SoD) reviews, and investigating authentication anomalies.
+- **Application, Infrastructure & Network Security:** Vulnerability assessments, penetration testing, configuration audits, and hardening across web applications, Active Directory, databases, hybrid cloud, and Linux/Windows environments.
+- **Security Controls & Defensive Architecture:** Administering and tuning SIEM, XDR/EDR, WAF, IDS/IPS, DLP, Secure Web Gateways, and enterprise firewalls, alongside Purple Team gap validation.
 
-## Automated Pre-Publish Guard
+## Technical Skill Matrix
 
-Every commit (via `.githooks/pre-commit`) and every GitHub Actions build runs `scripts/check-redactions.mjs` against `content/` to block accidental leaks of:
+| Domain | Capabilities |
+| :--- | :--- |
+| **SecOps & DFIR** | Security Operations & Incident Response · Digital Forensics & Incident Response · SIEM Monitoring & Log Analysis |
+| **Detection & Intel** | Threat Detection & Threat Hunting · Threat Intelligence & OSINT · MITRE ATT&CK Detection Mapping |
+| **Identity & Access** | Identity & Access Management (IAM) · Privileged Access Management (PAM) · RBAC & Least Privilege · Authentication & Access Control |
+| **Offensive & AppSec** | Vulnerability Assessment & Penetration Testing · Web App & Active Directory Security Reviews |
+| **Systems & Network** | Network Security & Firewall Administration · WAF / IDS / IPS / DLP · Linux · Windows · Containerization · Networking |
+| **Execution** | Problem Solving · Technical Reporting · Cross-Team Collaboration · Communication |
 
-1. Private or non-documentation IPv4 addresses
-2. Non-allowlisted email addresses
-3. Common API token and private key patterns
-4. Custom sensitive terms defined in `redaction.rules.json`
+## Identity & Anti-Scraping Posture
+
+- **No employer history, client names, locations, education, or personal identifiers** are published on this site.
+- This page carries `noindex`, `nofollow`, `noarchive`, `nosnippet`, and `noai` directives, is excluded from `sitemap.xml`, and is disallowed in `robots.txt` for AI crawlers and search indexers.
