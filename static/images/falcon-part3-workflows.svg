@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Four-layer recurring drift control workflow diagram">
+  <defs>
+    <pattern id="grid3" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#0b0d10"/>
+  <rect width="1200" height="630" fill="url(#grid3)"/>
+
+  <rect x="64" y="48" width="350" height="32" rx="4" fill="rgba(224,82,82,0.14)" stroke="#e05252" stroke-opacity="0.55"/>
+  <text x="82" y="69" fill="#ff9494" font-family="ui-monospace, Consolas, monospace" font-size="14" letter-spacing="2">SERIES-FALCON-03 // DRIFT CONTROL</text>
+
+  <!-- 4 Workflow Cards -->
+  <rect x="70" y="180" width="240" height="190" rx="8" fill="#12161c" stroke="#d99b26" stroke-width="1.8"/>
+  <text x="190" y="220" text-anchor="middle" fill="#d99b26" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">LAYER 1</text>
+  <text x="190" y="254" text-anchor="middle" fill="#f5f2eb" font-family="-apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700">Baseline</text>
+  <text x="190" y="292" text-anchor="middle" fill="#98a2b3" font-family="ui-monospace, Consolas, monospace" font-size="12">Custom IOA &amp; Policies</text>
+  <text x="190" y="316" text-anchor="middle" fill="#98a2b3" font-family="ui-monospace, Consolas, monospace" font-size="12">Applied From Code</text>
+
+  <rect x="345" y="180" width="240" height="190" rx="8" fill="#12161c" stroke="#e05252" stroke-width="1.8"/>
+  <text x="465" y="220" text-anchor="middle" fill="#ff8a8a" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">LAYER 2</text>
+  <text x="465" y="254" text-anchor="middle" fill="#f5f2eb" font-family="-apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700">Safe Removal</text>
+  <text x="465" y="292" text-anchor="middle" fill="#98a2b3" font-family="ui-monospace, Consolas, monospace" font-size="12">Backup -&gt; Verify Copy</text>
+  <text x="465" y="316" text-anchor="middle" fill="#98a2b3" font-family="ui-monospace, Consolas, monospace" font-size="12">Uninstall -&gt; Restore</text>
+
+  <rect x="620" y="180" width="240" height="190" rx="8" fill="#12161c" stroke="#394456" stroke-width="1.8"/>
+  <text x="740" y="220" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">LAYER 3</text>
+  <text x="740" y="254" text-anchor="middle" fill="#f5f2eb" font-family="-apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700">Daily Sweep</text>
+  <text x="740" y="292" text-anchor="middle" fill="#98a2b3" font-family="ui-monospace, Consolas, monospace" font-size="12">08:00 Server Scheduler</text>
+  <text x="740" y="316" text-anchor="middle" fill="#98a2b3" font-family="ui-monospace, Consolas, monospace" font-size="12">Sync Returning Hosts</text>
+
+  <rect x="895" y="180" width="240" height="190" rx="8" fill="#12161c" stroke="#d99b26" stroke-width="1.8"/>
+  <text x="1015" y="220" text-anchor="middle" fill="#d99b26" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">LAYER 4</text>
+  <text x="1015" y="254" text-anchor="middle" fill="#f5f2eb" font-family="-apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700">Hourly Guard</text>
+  <text x="1015" y="292" text-anchor="middle" fill="#98a2b3" font-family="ui-monospace, Consolas, monospace" font-size="12">Re-Assert Baseline</text>
+  <text x="1015" y="316" text-anchor="middle" fill="#98a2b3" font-family="ui-monospace, Consolas, monospace" font-size="12">Revert Console Drift</text>
+
+  <!-- Arrows -->
+  <path d="M 310 275 L 340 275 M 585 275 L 615 275 M 860 275 L 890 275" stroke="#d99b26" stroke-width="2.5"/>
+  <path d="M 1015 370 L 1015 445 L 190 445 L 190 375" fill="none" stroke="#394456" stroke-width="2" stroke-dasharray="6 5"/>
+  <polygon points="184,383 190,371 196,383" fill="#d99b26"/>
+
+  <!-- Bottom Principle Banner -->
+  <rect x="240" y="485" width="720" height="58" rx="6" fill="#141922" stroke="#2d3646"/>
+  <text x="600" y="519" text-anchor="middle" fill="#f5f2eb" font-family="ui-monospace, Consolas, monospace" font-size="14">AUTOMATED ACTIONS: BLOCK · REMOVE · REPORT  (NEVER AUTO-CLOSE ALERTS)</text>
+</svg>

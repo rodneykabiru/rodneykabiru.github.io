@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="API-first desired-state automation pipeline diagram">
+  <defs>
+    <pattern id="grid2" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#0b0d10"/>
+  <rect width="1200" height="630" fill="url(#grid2)"/>
+
+  <rect x="64" y="48" width="330" height="32" rx="4" fill="rgba(217,155,38,0.14)" stroke="#d99b26" stroke-opacity="0.6"/>
+  <text x="82" y="69" fill="#f0b354" font-family="ui-monospace, Consolas, monospace" font-size="14" letter-spacing="2">SERIES-FALCON-02 // API PIPELINE</text>
+
+  <!-- Step 1: Config -->
+  <rect x="70" y="185" width="230" height="250" rx="8" fill="#12161c" stroke="#394456" stroke-width="1.5"/>
+  <text x="185" y="222" text-anchor="middle" fill="#d99b26" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">1. DESIRED STATE</text>
+  <text x="96" y="262" fill="#e6e3db" font-family="ui-monospace, Consolas, monospace" font-size="13">tenants.yaml</text>
+  <text x="96" y="292" fill="#e6e3db" font-family="ui-monospace, Consolas, monospace" font-size="13">policies.py</text>
+  <text x="96" y="322" fill="#e6e3db" font-family="ui-monospace, Consolas, monospace" font-size="13">rules.py</text>
+  <text x="96" y="352" fill="#e6e3db" font-family="ui-monospace, Consolas, monospace" font-size="13">hosts.py</text>
+  <rect x="96" y="378" width="178" height="28" rx="4" fill="#030405" stroke="#2c333f"/>
+  <text x="185" y="397" text-anchor="middle" fill="#98a2b3" font-family="ui-monospace, Consolas, monospace" font-size="11">VAULT CREDS ONLY</text>
+
+  <!-- Arrow 1 -->
+  <path d="M 300 310 L 365 310" stroke="#d99b26" stroke-width="2.5"/>
+  <polygon points="365,304 377,310 365,316" fill="#d99b26"/>
+
+  <!-- Step 2: Dry-run & Guard Rails -->
+  <rect x="380" y="165" width="320" height="290" rx="8" fill="#151b24" stroke="#e05252" stroke-width="2"/>
+  <text x="540" y="204" text-anchor="middle" fill="#ff8a8a" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">2. DRY-RUN &amp; GUARD RAILS</text>
+  <rect x="410" y="226" width="260" height="44" rx="5" fill="#10141b" stroke="#2d3646"/>
+  <text x="540" y="253" text-anchor="middle" fill="#f5f2eb" font-family="ui-monospace, Consolas, monospace" font-size="13">Fetch Live Version N</text>
+
+  <rect x="410" y="286" width="260" height="44" rx="5" fill="#10141b" stroke="#2d3646"/>
+  <text x="540" y="313" text-anchor="middle" fill="#f5f2eb" font-family="ui-monospace, Consolas, monospace" font-size="13">Skip is_default / platform_default</text>
+
+  <rect x="410" y="346" width="260" height="44" rx="5" fill="#10141b" stroke="#2d3646"/>
+  <text x="540" y="373" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="13">Print Diff Before --apply</text>
+
+  <text x="540" y="426" text-anchor="middle" fill="#98a2b3" font-family="ui-monospace, Consolas, monospace" font-size="12">Idempotent · Retry on Version Mismatch</text>
+
+  <!-- Arrow 2 -->
+  <path d="M 700 310 L 765 310" stroke="#d99b26" stroke-width="2.5"/>
+  <polygon points="765,304 777,310 765,316" fill="#d99b26"/>
+
+  <!-- Step 3: Isolated Tenant Results -->
+  <rect x="780" y="155" width="350" height="310" rx="8" fill="#12161c" stroke="#394456" stroke-width="1.5"/>
+  <text x="955" y="194" text-anchor="middle" fill="#d99b26" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">3. ISOLATED TENANT APPLY</text>
+
+  <rect x="810" y="218" width="290" height="48" rx="5" fill="#171d26" stroke="#2b3544"/>
+  <text x="830" y="247" fill="#e6e3db" font-family="ui-monospace, Consolas, monospace" font-size="13">Tenant 01</text>
+  <text x="1082" y="247" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="13">OK</text>
+
+  <rect x="810" y="280" width="290" height="48" rx="5" fill="#171d26" stroke="#2b3544"/>
+  <text x="830" y="309" fill="#e6e3db" font-family="ui-monospace, Consolas, monospace" font-size="13">Tenant 02</text>
+  <text x="1082" y="309" text-anchor="end" fill="#ff8a8a" font-family="ui-monospace, Consolas, monospace" font-size="13">ERR (ISOLATED)</text>
+
+  <rect x="810" y="342" width="290" height="48" rx="5" fill="#171d26" stroke="#2b3544"/>
+  <text x="830" y="371" fill="#e6e3db" font-family="ui-monospace, Consolas, monospace" font-size="13">Tenant 03</text>
+  <text x="1082" y="371" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="13">OK</text>
+
+  <text x="955" y="432" text-anchor="middle" fill="#98a2b3" font-family="ui-monospace, Consolas, monospace" font-size="12">One Failed Key Never Halts Estate</text>
+</svg>
