@@ -35,15 +35,17 @@ A **Hugo + Ananke** GitHub Pages blog platform tailored for publishing engineeri
    npm run check:redactions
    ```
 
-## Deploying to GitHub Pages
+## Deploying to GitHub Pages (Two-Repo Workflow)
 
-1. Update `hugo.toml` (`title`, `author`, `params.ananke.social.networks.github.url`, and `baseURL`).
-2. Create a GitHub repository and push to `main`:
+- **Private drafts vault:** `rodneykabiru/redacted-blog-drafts` (`../redacted-blog-drafts`) — keep unredacted notes and raw logs here.
+- **Public blog repo:** `rodneykabiru/rodneykabiru.github.io` — only push sanitized posts to `content/posts/`.
+
+1. Draft privately in `../redacted-blog-drafts/raw-notes/`.
+2. Scrub sensitive identifiers into `[REDACTED: REASON]` or `{{< redact label="LABEL" width="12ch" >}}`, add sensitive keywords to `redaction.rules.json`, and copy the sanitized post into `content/posts/`.
+3. Commit and push to `main`:
    ```bash
    git add .
-   git commit -m "Initialize redacted dossier blog"
-   git branch -M main
-   git remote add origin https://github.com/<your-user>/<your-repo>.git
-   git push -u origin main
+   git commit -m "Publish sanitized dossier"
+   git push origin main
    ```
-3. In your GitHub repo settings: **Settings -> Pages -> Build and deployment -> Source: GitHub Actions**.
+   Both `.githooks/pre-commit` and `.github/workflows/hugo.yml` run `scripts/check-redactions.mjs` automatically before deploying to `https://rodneykabiru.github.io/`.
