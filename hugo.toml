@@ -62,7 +62,7 @@ summaryLength = 35
 
 [menus]
   [[menus.main]]
-    name = 'Field Notes'
+    name = 'Watchfloor'
     pageRef = '/posts'
     weight = 10
 
