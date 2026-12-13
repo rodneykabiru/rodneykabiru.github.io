@@ -8,7 +8,7 @@
   {{- end -}}
 
   {{ with .Content }}
-    <article class="cf ph3 ph5-l pv3 pv4-l f4 {{ $text_alignment }} center measure-wide lh-copy nested-links {{ $.Param "text_color" | compare.Default "dossier-text" }}">
+    <article class="cf ph3 ph5-l pv3 pv4-l f4 {{ $text_alignment }} center dossier-reading lh-copy nested-links {{ $.Param "text_color" | compare.Default "dossier-text" }}">
       {{- partials.Include "render-redactions.html" . -}}
     </article>
   {{ end }}
@@ -19,7 +19,7 @@
   {{ $section_count := len $section }}
 
   {{ if and ($show_recent_posts) (compare.Ge $section_count 1) }}
-    <div class="pa3 pa4-ns w-100 w-80-ns mw8 center">
+    <div class="pa3 pa4-ns w-100 dossier-container center">
       {{ $n_posts := $.Param "recent_posts_number" | compare.Default 5 }}
 
       <section class="w-100">

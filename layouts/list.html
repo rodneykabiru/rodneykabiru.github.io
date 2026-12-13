@@ -4,7 +4,7 @@
     {{ $summary_template = "summary-with-image" }}
   {{ end }}
 
-  <article class="pa3 pa4-ns mw8 center nested-copy-line-height">
+  <article class="pa3 pa4-ns dossier-container center nested-copy-line-height">
     {{ with .Content }}
     <section class="cf ph3 pv3 pv4-l f4 tl measure-wide lh-copy nested-links {{ $.Param "text_color" | compare.Default "dossier-text" }}">
       {{- partials.Include "render-redactions.html" . -}}

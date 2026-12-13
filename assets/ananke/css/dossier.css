@@ -466,3 +466,89 @@ ul.pa0 li a:hover {
 .pagination a {
   color: var(--dossier-link);
 }
+
+/* ==========================================================================
+   Generous layout width — let technical content breathe
+   ========================================================================== */
+
+:root {
+  --dossier-content-max: 90rem;
+  --dossier-reading-max: 78ch;
+}
+
+.dossier-container,
+.dossier-article {
+  width: 100%;
+  max-width: min(var(--dossier-content-max), 94vw);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Prose, code, tables and diagrams may use the full container width */
+.dossier-article .dossier-prose,
+.dossier-article .nested-copy-line-height,
+.dossier-article > div {
+  max-width: none;
+}
+
+/* Comfortable measure for mostly-text intro / long-form pages */
+.dossier-reading {
+  max-width: var(--dossier-reading-max);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Readable, full-width data tables */
+.dossier-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.75rem 0;
+  font-size: 0.95em;
+}
+
+.dossier-prose table th,
+.dossier-prose table td {
+  border: 1px solid var(--dossier-border);
+  padding: 0.55rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.dossier-prose table th {
+  background: var(--dossier-surface-2);
+  color: var(--dossier-heading);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+}
+
+.dossier-prose table tr:nth-child(even) td {
+  background: var(--dossier-surface);
+}
+
+/* Code blocks scroll instead of overflowing the wider container */
+.dossier-prose pre {
+  overflow-x: auto;
+}
+
+.dossier-prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Mermaid diagrams span the content width and center themselves */
+.mermaid {
+  width: 100%;
+  margin: 1.75rem 0;
+  text-align: center;
+}
+
+.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Keep hero/readable intro from stretching too far even on ultra-wide screens */
+@media (min-width: 120rem) {
+  :root {
+    --dossier-content-max: 96rem;
+  }
+}
