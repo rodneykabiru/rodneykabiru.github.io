@@ -1,7 +1,7 @@
 ---
 title: "Incident Review: Defending IIS & ASP.NET Clusters Against Unauthenticated Worker-Process Abuse"
 description: "A defensive breakdown of a remediated IIS/ASP.NET incident: the reconstructed attack chain, a MITRE ATT&CK mapping, which telemetry actually caught it, and why patching must be paired with machine-key rotation."
-date: 2026-12-13T15:00:00Z
+date: 2026-12-13T16:00:00Z
 draft: false
 tags: ["incident-response", "iis", "aspnet", "detection-engineering", "mitre-attack", "attack-chain", "windows", "viewstate"]
 categories: ["Field Reports"]
