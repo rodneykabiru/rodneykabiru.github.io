@@ -1,0 +1,14 @@
+{{ define "main" }}
+  <article class="cf pa3 pa4-ns mw8 center">
+    <div class="measure-wide f4 lh-copy nested-copy-line-height nested-links {{ $.Param "text_color" | compare.Default "dossier-text" }}">
+      <p class="dossier-mono" style="color: var(--dossier-text-muted);">{{ lang.Translate "taxonomyPageList" . }}</p>
+    </div>
+    <section class="flex-ns mt4 flex-wrap justify-between" style="gap: 1.25rem;">
+      {{ range .Pages }}
+        <div class="w-100 w-48-l mb3 relative">
+          {{ .Render "summary" }}
+        </div>
+      {{ end }}
+    </section>
+  </article>
+{{ end }}

@@ -1,0 +1,12 @@
+{{- $defaultTheme := site.Params.dossier.default_theme | default "dark" -}}
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("dossier-theme");
+      var theme = (saved === "light" || saved === "dark") ? saved : "{{ $defaultTheme }}";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "{{ $defaultTheme }}");
+    }
+  })();
+</script>

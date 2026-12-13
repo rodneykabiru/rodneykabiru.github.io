@@ -1,0 +1,22 @@
+{{ define "main" }}
+  {{ $summary_template := "summary" }}
+  {{ if $.Param "ananke.pages.show_list_images" }}
+    {{ $summary_template = "summary-with-image" }}
+  {{ end }}
+
+  <article class="pa3 pa4-ns mw8 center nested-copy-line-height">
+    {{ with .Content }}
+    <section class="cf ph3 pv3 pv4-l f4 tl measure-wide lh-copy nested-links {{ $.Param "text_color" | compare.Default "dossier-text" }}">
+      {{- partials.Include "render-redactions.html" . -}}
+    </section>
+    {{ end }}
+    <section class="flex-ns mt4 flex-wrap justify-between" style="gap: 1.25rem;">
+      {{ range .Paginator.Pages }}
+        <div class="w-100 w-48-l mb3 relative">
+          {{ .Render $summary_template }}
+        </div>
+      {{ end }}
+    </section>
+    {{ partial "pagination.html" . -}}
+  </article>
+{{ end }}

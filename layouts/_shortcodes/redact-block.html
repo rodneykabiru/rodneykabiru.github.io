@@ -1,0 +1,18 @@
+{{- $title := .Get "title" | default "REDACTED EXCERPT" -}}
+{{- $tag := .Get "tag" | default "SENSITIVE_MATERIAL" -}}
+{{- $lines := int (.Get "lines" | default 3) -}}
+{{- $reason := .Get "reason" | default "" -}}
+<figure class="foia-redact-block" role="group" aria-label="{{ $title }} ({{ $tag }})">
+  <div class="foia-redact-block-head">
+    <span>{{ $title }}</span>
+    <span class="foia-redact-block-stamp">REDACTED // {{ $tag }}</span>
+  </div>
+  {{- $widths := slice "96%" "88%" "72%" "93%" "64%" "84%" -}}
+  {{- range $i := seq 0 (sub $lines 1) -}}
+    {{- $w := index $widths (mod $i (len $widths)) -}}
+    <span class="foia-redact-line" style="width: {{ $w }};" aria-hidden="true"></span>
+  {{- end -}}
+  {{- with $reason -}}
+  <figcaption class="foia-redact-block-reason">Reason: {{ . }}</figcaption>
+  {{- end -}}
+</figure>

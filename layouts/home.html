@@ -1,0 +1,47 @@
+{{ define "main" }}
+  {{- $config := site.Params.ananke.home -}}
+  {{- $text_alignment := "tl-l" -}}
+  {{- if eq $config.content_alignment "center" -}}
+    {{- $text_alignment = "tc-l" -}}
+  {{- else if eq $config.content_alignment "right" -}}
+    {{- $text_alignment = "tr-l" -}}
+  {{- end -}}
+
+  {{ with .Content }}
+    <article class="cf ph3 ph5-l pv3 pv4-l f4 {{ $text_alignment }} center measure-wide lh-copy nested-links {{ $.Param "text_color" | compare.Default "dossier-text" }}">
+      {{- partials.Include "render-redactions.html" . -}}
+    </article>
+  {{ end }}
+
+  {{ $mainSections := site.Params.mainSections | compare.Default (collections.Slice "posts") }}
+  {{ $show_recent_posts := site.Params.ananke.show_recent_posts }}
+  {{ $section := collections.Where $.Site.RegularPages "Section" "in" $mainSections }}
+  {{ $section_count := len $section }}
+
+  {{ if and ($show_recent_posts) (compare.Ge $section_count 1) }}
+    <div class="pa3 pa4-ns w-100 w-80-ns mw8 center">
+      {{ $n_posts := $.Param "recent_posts_number" | compare.Default 5 }}
+
+      <section class="w-100">
+        {{ range (collections.First $n_posts $section) }}
+          <div class="w-100 mb4 relative">
+            {{ .Render "summary-with-image" }}
+          </div>
+        {{ end }}
+      </section>
+
+      {{ if compare.Ge $section_count (math.Add $n_posts 1) }}
+        <section class="w-100 mt4">
+          <h2 class="f3 dossier-heading">{{ lang.Translate "more" }}</h2>
+          {{ range (collections.First 6 (collections.After $n_posts $section)) }}
+            <h3 class="f5 fw4 mb3 dib mr3">
+              <a href="{{ .RelPermalink }}" class="link dossier-heading dim">
+                {{ .Title }}
+              </a>
+            </h3>
+          {{ end }}
+        </section>
+      {{ end }}
+    </div>
+  {{ end }}
+{{ end }}

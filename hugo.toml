@@ -1,0 +1,80 @@
+# Update baseURL to your GitHub Pages URL before deploying manually,
+# or let .github/workflows/hugo.yml pass --baseURL automatically on GitHub Actions.
+baseURL = 'https://rodneykabiru.github.io/'
+locale = 'en-us'
+title = 'FIELD NOTES // [REDACTED]'
+theme = 'ananke'
+
+enableRobotsTXT = true
+summaryLength = 35
+
+[pagination]
+  pagerSize = 9
+
+[taxonomies]
+  tag = 'tags'
+  category = 'categories'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+  [markup.highlight]
+    style = 'github-dark'
+    noClasses = false
+    lineNos = false
+
+[params]
+  author = 'rodney080'
+  description = 'Sanitized case files, technical postmortems, and field notes published with sensitive operational data redacted.'
+  mainSections = ['posts']
+  date_format = '2006-01-02'
+  show_reading_time = true
+  reading_speed = 210
+  read_more_copy = 'Open Dossier ->'
+  body_classes = 'dossier-body'
+  background_color_class = 'dossier-hero'
+  text_color = 'dossier-text'
+  post_content_classes = 'dossier-prose'
+
+  [params.dossier]
+    default_theme = 'dark'
+    classification = 'DECLASSIFIED // PUBLIC RELEASE'
+    default_clearance = 'TLP:CLEAR'
+    redaction_notice = 'Operational identifiers, credentials, customer names, and internal network artifacts in these articles have been scrubbed prior to publication.'
+
+  [params.ananke]
+    show_recent_posts = true
+    custom_css = ['dossier.css']
+    copy_code = true
+
+    [params.ananke.home]
+      content_alignment = 'left'
+
+    [params.ananke.header]
+      navigation = [
+        ['logo'],
+        ['languages', 'menu', 'theme-toggle', 'social']
+      ]
+
+    [params.ananke.social.follow]
+      networks = ['github']
+
+    [params.ananke.social.github]
+      username = 'rodneykabiru'
+
+[menus]
+  [[menus.main]]
+    name = 'Dossiers'
+    pageRef = '/posts'
+    weight = 10
+
+  [[menus.main]]
+    name = 'Tags'
+    pageRef = '/tags'
+    weight = 20
+
+  [[menus.main]]
+    name = 'Redaction Policy'
+    pageRef = '/about'
+    weight = 30

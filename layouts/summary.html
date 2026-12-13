@@ -1,0 +1,31 @@
+{{ $show_date := partials.Include "func/ShowDate.html" (dict "page" . "key" "show_summary_date") }}
+{{ $show_section_title := partials.Include "func/IsShown.html" (dict "page" . "key" "show_section_title") }}
+{{- $caseId := .Params.case_id | default (printf "FILE-%s" (.Date.Format "20060102")) -}}
+{{- $redactionLevel := .Params.redaction_level | default "REDACTED" -}}
+<article class="w-100 mb4 nested-copy-line-height relative dossier-card">
+  <div class="pa4 overflow-hidden">
+    <div class="dossier-card-meta">
+      <span class="dossier-badge dossier-badge--redacted">{{ $caseId }}</span>
+      <span class="dossier-badge">{{ $redactionLevel }}</span>
+      {{ if $show_section_title }}
+        {{ with .CurrentSection.Title }}<span>{{ . }}</span>{{ end }}
+      {{ end }}
+      {{ if $show_date }}
+        <time {{ fmt.Printf `datetime="%s"` (.Date.Format "2006-01-02T15:04:05Z07:00") | safe.HTMLAttr }}>
+          {{- .Date | time.Format (compare.Default "2006-01-02" .Site.Params.date_format) -}}
+        </time>
+      {{ end }}
+    </div>
+    <h2 class="f3 dossier-heading mt0 mb2">
+      <a href="{{ .RelPermalink }}" class="link dossier-heading dim">
+        {{ .Title }}
+      </a>
+    </h2>
+    <div class="nested-links f5 lh-copy nested-copy-line-height dossier-text">
+      {{- partials.Include "render-redactions.html" .Summary -}}
+    </div>
+    <a href="{{ .RelPermalink }}" class="dossier-read-more">
+      {{ $.Param "read_more_copy" | compare.Default (lang.Translate "readMore") }}
+    </a>
+  </div>
+</article>

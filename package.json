@@ -1,0 +1,10 @@
+{
+  "name": "redacted-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hugo + Ananke GitHub Pages platform for redacted-data articles",
+  "scripts": {
+    "check:redactions": "node scripts/check-redactions.mjs",
+    "hooks:install": "git config core.hooksPath .githooks"
+  }
+}

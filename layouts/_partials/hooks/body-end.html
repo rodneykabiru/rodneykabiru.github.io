@@ -1,0 +1,28 @@
+<script>
+  (function () {
+    "use strict";
+
+    var toggle = document.getElementById("dossier-theme-toggle");
+    function syncButton(theme) {
+      if (!toggle) return;
+      var label = toggle.querySelector("[data-theme-label]");
+      var icon = toggle.querySelector("[data-theme-icon]");
+      var isDark = theme !== "light";
+      if (label) label.textContent = isDark ? "DARK" : "LIGHT";
+      if (icon) icon.textContent = isDark ? "◐" : "☀";
+      toggle.setAttribute("aria-pressed", isDark ? "true" : "false");
+    }
+
+    var current = document.documentElement.getAttribute("data-theme") || "dark";
+    syncButton(current);
+
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var now = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", now);
+        try { localStorage.setItem("dossier-theme", now); } catch (e) {}
+        syncButton(now);
+      });
+    }
+  })();
+</script>

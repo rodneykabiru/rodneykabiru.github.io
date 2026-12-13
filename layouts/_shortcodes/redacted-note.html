@@ -1,0 +1,7 @@
+{{- $title := .Get "title" | default "SANITIZATION NOTICE" -}}
+<aside class="dossier-callout" role="note" aria-label="{{ $title }}">
+  <p class="dossier-callout-title">{{ $title }}</p>
+  <div class="dossier-callout-body">
+    {{ .Inner | markdownify }}
+  </div>
+</aside>

@@ -1,0 +1,40 @@
+{{ $featured_image := partials.Include "func/GetFeaturedImage.html" . }}
+{{ $show_date := partials.Include "func/ShowDate.html" (dict "page" . "key" "show_summary_date") }}
+{{- $caseId := .Params.case_id | default (printf "FILE-%s" (.Date.Format "20060102")) -}}
+{{- $redactionLevel := .Params.redaction_level | default "REDACTED" -}}
+<article class="dossier-card pa4 mb4">
+  <div class="flex-column flex-row-ns flex">
+    {{ if $featured_image }}
+      <div class="{{ compare.Conditional (compare.Eq $.Site.Language.Direction "rtl") "pl3-ns" "pr3-ns" }} mb4 mb0-ns w-100 w-40-ns">
+        <a href="{{ .RelPermalink }}" class="db grow">
+          <img src="{{ $featured_image }}" class="img br2" alt="image from {{ .Title }}">
+        </a>
+      </div>
+    {{ end }}
+    <div class="w-100{{ if $featured_image }} w-60-ns {{ compare.Conditional (compare.Eq $.Site.Language.Direction "rtl") "pr3-ns" "pl3-ns" }}{{ end }}">
+      <div class="dossier-card-meta">
+        <span class="dossier-badge dossier-badge--redacted">{{ $caseId }}</span>
+        <span class="dossier-badge">{{ $redactionLevel }}</span>
+        {{ if $show_date }}
+          <time {{ fmt.Printf `datetime="%s"` (.Date.Format "2006-01-02T15:04:05Z07:00") | safe.HTMLAttr }}>
+            {{- .Date | time.Format (compare.Default "2006-01-02" .Site.Params.date_format) -}}
+          </time>
+        {{ end }}
+      </div>
+      <h2 class="f3 fw6 mt0 lh-title dossier-heading">
+        <a href="{{ .RelPermalink }}" class="dossier-heading dim link">
+          {{ .Title }}
+        </a>
+      </h2>
+      <div class="f5 lh-copy nested-copy-line-height nested-links dossier-text">
+        {{- partials.Include "render-redactions.html" .Summary -}}
+      </div>
+      {{ with .Params.author | compare.Default .Site.Params.author }}
+        <p class="f6 lh-copy mv2 dossier-mono" style="color: var(--dossier-text-muted);">By {{ . }}</p>
+      {{- end -}}
+      <a href="{{ .RelPermalink }}" class="dossier-read-more">
+        {{ $.Param "read_more_copy" | compare.Default (lang.Translate "readMore") }}
+      </a>
+    </div>
+  </div>
+</article>

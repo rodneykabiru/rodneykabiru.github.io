@@ -1,0 +1,468 @@
+/* ==========================================================================
+   FIELD NOTES // [REDACTED] — Classified Dossier Layer for Ananke
+   Dark-first FOIA / declassified theme with persistent Light-mode toggle.
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --dossier-bg: #0b0d10;
+  --dossier-surface: #12161c;
+  --dossier-surface-2: #181e26;
+  --dossier-hero-bg: #080a0d;
+  --dossier-border: #262e3a;
+  --dossier-border-strong: #394456;
+
+  --dossier-text: #e6e3db;
+  --dossier-text-muted: #98a2b3;
+  --dossier-heading: #f5f2eb;
+
+  --dossier-accent: #e05252;
+  --dossier-accent-soft: rgba(224, 82, 82, 0.14);
+  --dossier-amber: #d99b26;
+  --dossier-amber-soft: rgba(217, 155, 38, 0.14);
+  --dossier-link: #f0b354;
+  --dossier-link-hover: #ffd180;
+
+  --dossier-redact-bg: #030405;
+  --dossier-redact-border: #2c333f;
+  --dossier-redact-ink: #030405;
+  --dossier-redact-tip-bg: #1e242e;
+  --dossier-redact-tip-fg: #f3efe6;
+
+  --dossier-code-bg: #0e1217;
+  --dossier-code-border: #232a35;
+  --dossier-grid-line: rgba(255, 255, 255, 0.035);
+}
+
+[data-theme="light"] {
+  --dossier-bg: #f3efe6;
+  --dossier-surface: #fbf9f3;
+  --dossier-surface-2: #efe9dc;
+  --dossier-hero-bg: #16191f;
+  --dossier-border: #d5cdbd;
+  --dossier-border-strong: #b4a993;
+
+  --dossier-text: #1c1f24;
+  --dossier-text-muted: #585f6b;
+  --dossier-heading: #101216;
+
+  --dossier-accent: #b42828;
+  --dossier-accent-soft: rgba(180, 40, 40, 0.1);
+  --dossier-amber: #946200;
+  --dossier-amber-soft: rgba(148, 98, 0, 0.12);
+  --dossier-link: #8f2323;
+  --dossier-link-hover: #b42828;
+
+  --dossier-redact-bg: #0d0e11;
+  --dossier-redact-border: #0d0e11;
+  --dossier-redact-ink: #0d0e11;
+  --dossier-redact-tip-bg: #16191f;
+  --dossier-redact-tip-fg: #f7f4ec;
+
+  --dossier-code-bg: #181c22;
+  --dossier-code-border: #2c333f;
+  --dossier-grid-line: rgba(255, 255, 255, 0.04);
+}
+
+/* Typography & Base Surfaces */
+.dossier-mono {
+  font-family: ui-monospace, "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+body.dossier-body {
+  background-color: var(--dossier-bg);
+  color: var(--dossier-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dossier-text {
+  color: var(--dossier-text);
+}
+
+.dossier-prose {
+  font-family: Georgia, "Charter", "Source Serif 4", Cambria, "Times New Roman", serif;
+  color: var(--dossier-text);
+}
+
+.dossier-prose h1,
+.dossier-prose h2,
+.dossier-prose h3,
+.dossier-prose h4,
+.dossier-prose strong,
+.dossier-heading {
+  color: var(--dossier-heading);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+}
+
+.dossier-prose a,
+.nested-links a {
+  color: var(--dossier-link);
+  text-decoration-color: var(--dossier-border-strong);
+}
+
+.dossier-prose a:hover,
+.nested-links a:hover {
+  color: var(--dossier-link-hover);
+}
+
+.dossier-prose blockquote {
+  border-left: 3px solid var(--dossier-amber);
+  background: var(--dossier-surface);
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.25rem;
+  color: var(--dossier-text);
+}
+
+.dossier-prose code:not(pre code) {
+  background: var(--dossier-surface-2);
+  border: 1px solid var(--dossier-border);
+  border-radius: 3px;
+  padding: 0.1em 0.38em;
+  font-size: 0.86em;
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+}
+
+.dossier-prose pre,
+.code-block pre {
+  background-color: var(--dossier-code-bg) !important;
+  border: 1px solid var(--dossier-code-border);
+  border-radius: 6px;
+}
+
+/* Override Ananke light defaults inside dark/light dual theme */
+body.dossier-body .bg-white,
+body.dossier-body .dossier-card {
+  background-color: var(--dossier-surface) !important;
+  color: var(--dossier-text) !important;
+}
+
+body.dossier-body .near-black,
+body.dossier-body .black,
+body.dossier-body .dark-gray {
+  color: var(--dossier-heading) !important;
+}
+
+body.dossier-body .mid-gray {
+  color: var(--dossier-text-muted) !important;
+}
+
+body.dossier-body .b--black-10 {
+  border-color: var(--dossier-border) !important;
+}
+
+/* Hero & Navigation */
+.dossier-hero {
+  background-color: var(--dossier-hero-bg);
+  background-image:
+    linear-gradient(to right, var(--dossier-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--dossier-grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border-bottom: 1px solid var(--dossier-border);
+  position: relative;
+}
+
+.dossier-hero .ananke-nav-brand {
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  color: #f5f2eb !important;
+}
+
+.dossier-classification-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid rgba(224, 82, 82, 0.55);
+  background: rgba(224, 82, 82, 0.12);
+  color: #ff8a8a;
+  border-radius: 3px;
+  margin-bottom: 0.9rem;
+}
+
+/* Theme Toggle Pill in Header */
+.dossier-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5f2eb;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.dossier-theme-toggle:hover,
+.dossier-theme-toggle:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--dossier-amber);
+  outline: none;
+}
+
+/* Dossier Cards (Home & List Pages) */
+.dossier-card {
+  border: 1px solid var(--dossier-border);
+  border-radius: 6px;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.dossier-card:hover {
+  border-color: var(--dossier-border-strong);
+  transform: translateY(-2px);
+}
+
+.dossier-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--dossier-text-muted);
+  margin-bottom: 0.7rem;
+}
+
+.dossier-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.48rem;
+  border-radius: 3px;
+  border: 1px solid var(--dossier-border-strong);
+  background: var(--dossier-surface-2);
+  color: var(--dossier-text);
+}
+
+.dossier-badge--redacted {
+  border-color: rgba(224, 82, 82, 0.45);
+  background: var(--dossier-accent-soft);
+  color: var(--dossier-accent);
+}
+
+.dossier-badge--amber {
+  border-color: rgba(217, 155, 38, 0.45);
+  background: var(--dossier-amber-soft);
+  color: var(--dossier-amber);
+}
+
+.dossier-read-more {
+  display: inline-block;
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--dossier-border-strong);
+  background: var(--dossier-surface-2);
+  color: var(--dossier-heading) !important;
+  border-radius: 4px;
+  text-decoration: none;
+  margin-top: 0.9rem;
+}
+
+.dossier-read-more:hover {
+  border-color: var(--dossier-amber);
+  color: var(--dossier-link-hover) !important;
+}
+
+/* Single Article Case-File Metadata Header */
+.dossier-header-panel {
+  background: var(--dossier-surface);
+  border: 1px solid var(--dossier-border);
+  border-top: 3px solid var(--dossier-accent);
+  border-radius: 6px;
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 2rem;
+}
+
+.dossier-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem 1rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--dossier-border-strong);
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+  font-size: 0.76rem;
+}
+
+.dossier-meta-item dt {
+  color: var(--dossier-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.66rem;
+  margin-bottom: 0.2rem;
+}
+
+.dossier-meta-item dd {
+  margin: 0;
+  color: var(--dossier-heading);
+  font-weight: 600;
+}
+
+/* FOIA Redaction Bars (Zero sensitive data in DOM) */
+.foia-redact {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: baseline;
+  margin: 0 0.14em;
+  cursor: help;
+  outline: none;
+}
+
+.foia-redact-bar {
+  display: inline-block;
+  min-width: var(--redact-w, 8ch);
+  height: 1.18em;
+  line-height: 1.18em;
+  padding: 0 0.35em;
+  background-color: var(--dossier-redact-bg);
+  color: var(--dossier-redact-ink);
+  border: 1px solid var(--dossier-redact-border);
+  border-radius: 2px;
+  user-select: none;
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+  font-size: 0.85em;
+  letter-spacing: -0.05em;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.foia-redact--code .foia-redact-bar {
+  height: 1.05em;
+  line-height: 1.05em;
+  font-size: 0.92em;
+  border-color: #3a4250;
+}
+
+.foia-redact-tag {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%) translateY(3px);
+  background: var(--dossier-redact-tip-bg);
+  color: var(--dossier-redact-tip-fg);
+  border: 1px solid var(--dossier-amber);
+  border-radius: 4px;
+  padding: 0.2rem 0.5rem;
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  z-index: 30;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.foia-redact:hover .foia-redact-tag,
+.foia-redact:focus-visible .foia-redact-tag {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Multi-line Redacted Document Block */
+.foia-redact-block {
+  background: var(--dossier-surface);
+  border: 1px solid var(--dossier-border-strong);
+  border-left: 4px solid var(--dossier-accent);
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+  margin: 1.5rem 0;
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+}
+
+.foia-redact-block-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dossier-text-muted);
+}
+
+.foia-redact-block-stamp {
+  color: var(--dossier-accent);
+  border: 1px solid rgba(224, 82, 82, 0.45);
+  background: var(--dossier-accent-soft);
+  padding: 0.12rem 0.45rem;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.foia-redact-line {
+  display: block;
+  height: 1.05rem;
+  margin: 0.45rem 0;
+  border-radius: 2px;
+  background: var(--dossier-redact-bg);
+  border: 1px solid var(--dossier-redact-border);
+}
+
+.foia-redact-block-reason {
+  margin-top: 0.75rem;
+  font-size: 0.76rem;
+  color: var(--dossier-text-muted);
+}
+
+/* Sanitization / Methodology Callout */
+.dossier-callout {
+  background: var(--dossier-surface);
+  border: 1px solid var(--dossier-border);
+  border-left: 4px solid var(--dossier-amber);
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+  margin: 1.5rem 0;
+}
+
+.dossier-callout-title {
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--dossier-amber);
+  margin: 0 0 0.45rem 0;
+  font-weight: 700;
+}
+
+.dossier-callout-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Tags & Categories */
+.dossier-prose .ba,
+ul.pa0 li a {
+  border-color: var(--dossier-border-strong) !important;
+  color: var(--dossier-text) !important;
+  background: var(--dossier-surface);
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+}
+
+ul.pa0 li a:hover {
+  border-color: var(--dossier-amber) !important;
+  color: var(--dossier-link-hover) !important;
+}
+
+/* Taxonomy term cards & pagination */
+.page-link,
+.pagination a {
+  color: var(--dossier-link);
+}

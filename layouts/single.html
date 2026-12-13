@@ -1,0 +1,97 @@
+{{ define "header" }}
+  {{ partials.Include "func/header/IncludeChecked.html" (collections.Dictionary "name" "page-header.html" "page" .) }}
+{{ end }}
+
+{{ define "main" }}
+  {{- $related_content := .Site.RegularPages.Related . -}}
+  {{- $needs_aside := or .Params.toc $related_content -}}
+  {{ $page := .}}
+  {{ $section := .Site.GetPage "section" .Section }}
+
+  {{- $post_class := "" -}}
+  {{- with .File -}}
+    {{- $post_class = printf "page-%s" .ContentBaseName -}}
+  {{- end -}}
+
+  {{- $caseId := .Params.case_id | default (printf "FILE-%s" (.Date.Format "20060102")) -}}
+  {{- $clearance := .Params.clearance | default site.Params.dossier.default_clearance | default "TLP:CLEAR" -}}
+  {{- $redactionLevel := .Params.redaction_level | default "PARTIAL" -}}
+
+  <article class="{{ $post_class }} flex-l {{ if $needs_aside }}mw8{{ else }}mw7{{ end }} center ph3 flex-wrap justify-between">
+    <header class="mt4 w-100">
+      <div class="dossier-header-panel">
+        <div class="flex flex-wrap items-center justify-between" style="gap: 0.5rem;">
+          <div class="flex flex-wrap items-center" style="gap: 0.5rem;">
+            <span class="dossier-badge dossier-badge--redacted">{{ $caseId }}</span>
+            <span class="dossier-badge dossier-badge--amber">{{ $clearance }}</span>
+            <span class="dossier-badge">REDACTION: {{ $redactionLevel }}</span>
+          </div>
+          {{- partials.Include "hook.html" ( dict "hook" "article/section-link" "context" . ) -}}
+        </div>
+
+        <h1 class="f1 dossier-heading mt3 mb2">
+          {{- .Title -}}
+        </h1>
+
+        {{- partials.IncludeCached "social/share.html" . . -}}
+
+        <dl class="dossier-meta-grid">
+          <div class="dossier-meta-item">
+            <dt>Author</dt>
+            <dd>
+              {{ with .Params.author | compare.Default .Site.Params.author }}
+                {{- if reflect.IsSlice . -}}
+                  {{ collections.Delimit . ", " | transform.Markdownify }}
+                {{- else -}}
+                  {{ . | transform.Markdownify }}
+                {{- end -}}
+              {{ end }}
+            </dd>
+          </div>
+          {{ if partials.Include "func/ShowDate.html" (dict "page" . "key" "show_single_date") }}
+          <div class="dossier-meta-item">
+            <dt>Published</dt>
+            <dd>
+              <time {{ fmt.Printf `datetime="%s"` (.Date.Format "2006-01-02T15:04:05Z07:00") | safe.HTMLAttr }}>
+                {{- .Date | time.Format (compare.Default "2006-01-02" .Site.Params.date_format) -}}
+              </time>
+            </dd>
+          </div>
+          {{ end }}
+          {{ if (or (compare.Eq (.Param "show_reading_time") true) (compare.Eq $section.Params.show_reading_time true) )}}
+            {{ $readingTime := .ReadingTime }}
+            {{ with .Site.Params.reading_speed }}
+              {{ $readingTime = div (float $.WordCount) . }}
+              {{ $readingTime = math.Ceil $readingTime }}
+              {{ $readingTime = int $readingTime }}
+            {{ end }}
+            <div class="dossier-meta-item">
+              <dt>Read Time</dt>
+              <dd>{{ lang.Translate "readingTime" $readingTime }} ({{ .WordCount }} words)</dd>
+            </div>
+          {{ end }}
+          {{- with .Params.scope -}}
+          <div class="dossier-meta-item">
+            <dt>Scope</dt>
+            <dd>{{ . }}</dd>
+          </div>
+          {{- end -}}
+        </dl>
+      </div>
+    </header>
+
+    <div class="nested-copy-line-height lh-copy hyphenate {{ $.Param "post_content_classes" | compare.Default "dossier-prose" }} f4 nested-links {{ $.Param "text_color" | compare.Default "dossier-text" }} {{ compare.Conditional (compare.Eq $.Site.Language.Direction "rtl") "pl4-l" "pr4-l" }} {{ if $needs_aside }}w-two-thirds-l{{ else }}w-100-l{{ end }}">
+      {{- partials.Include "hook.html" (dict "hook" "content-before" "context" .) -}}
+      {{- partials.Include "render-redactions.html" .Content -}}
+      {{- partials.Include "hook.html" (dict "hook" "content-after" "context" .) -}}
+      {{- partials.Include "categories.html" . -}}
+      {{- partials.Include "tags.html" . -}}
+    </div>
+
+    {{- if $needs_aside -}}
+    <aside class="w-30-l mt6-l">
+      {{- partials.Include "menu-contextual.html" . -}}
+    </aside>
+    {{- end -}}
+  </article>
+{{ end }}

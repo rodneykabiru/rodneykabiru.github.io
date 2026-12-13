@@ -1,0 +1,15 @@
+{{- $result := transform.HighlightCodeBlock . -}}
+{{- $wrapped := printf "%s" $result.Wrapped -}}
+{{- $wrapped = replaceRE `(?:<span[^>]*>\[</span>|\[)REDACTED(?::\s*([A-Za-z0-9_.\-/ ]+))?(?:<span[^>]*>\]</span>|\])` `<span class="foia-redact foia-redact--code" role="note" tabindex="0" aria-label="Redacted: $1"><span class="foia-redact-bar" aria-hidden="true">████████</span><span class="foia-redact-tag" aria-hidden="true">REDACTED: $1</span></span>` $wrapped -}}
+{{- $wrapped = replace $wrapped `aria-label="Redacted: "` `aria-label="Redacted"` -}}
+{{- $wrapped = replace $wrapped `>REDACTED: </span>` `>REDACTED</span>` -}}
+{{- if eq false site.Params.ananke.copy_code -}}
+  {{- $wrapped | safeHTML -}}
+{{- else -}}
+  <div class="code-block">
+    <button class="code-copy" type="button" hidden aria-label="Copy code to clipboard">
+      <span class="code-copy-label" aria-hidden="true">Copy</span>
+    </button>
+    {{ $wrapped | safeHTML }}
+  </div>
+{{- end -}}

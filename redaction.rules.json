@@ -1,0 +1,21 @@
+{
+  "blockedTerms": [
+    "REPLACE_WITH_REAL_CLIENT_NAME",
+    "REPLACE_WITH_INTERNAL_DOMAIN.local"
+  ],
+  "allowedEmailDomains": [
+    "example.com",
+    "example.org",
+    "example.net",
+    "users.noreply.github.com"
+  ],
+  "allowedIps": [
+    "127.0.0.1",
+    "0.0.0.0"
+  ],
+  "allowedCidrsOrPrefixes": [
+    "192.0.2.",
+    "198.51.100.",
+    "203.0.113."
+  ]
+}

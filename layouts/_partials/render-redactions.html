@@ -1,0 +1,25 @@
+{{- /*
+  Replaces literal [REDACTED] and [REDACTED: LABEL] tokens in rendered prose HTML
+  (while skipping <pre>...</pre> blocks so syntax highlighting stays intact).
+*/ -}}
+{{- $html := printf "%s" . -}}
+{{- $parts := split $html "<pre" -}}
+{{- range $idx, $part := $parts -}}
+  {{- if eq $idx 0 -}}
+    {{- $out := replaceRE `\[REDACTED(?::\s*([A-Za-z0-9_.\-/ ]+))?\]` `<span class="foia-redact" role="note" tabindex="0" aria-label="Redacted: $1"><span class="foia-redact-bar" aria-hidden="true">████████</span><span class="foia-redact-tag" aria-hidden="true">REDACTED: $1</span></span>` $part -}}
+    {{- $out = replace $out `aria-label="Redacted: "` `aria-label="Redacted"` -}}
+    {{- $out = replace $out `>REDACTED: </span>` `>REDACTED</span>` -}}
+    {{- $out | safeHTML -}}
+  {{- else -}}
+    {{- $sub := split $part "</pre>" -}}
+    {{- if eq (len $sub) 2 -}}
+      {{- (printf "<pre%s</pre>" (index $sub 0)) | safeHTML -}}
+      {{- $tail := replaceRE `\[REDACTED(?::\s*([A-Za-z0-9_.\-/ ]+))?\]` `<span class="foia-redact" role="note" tabindex="0" aria-label="Redacted: $1"><span class="foia-redact-bar" aria-hidden="true">████████</span><span class="foia-redact-tag" aria-hidden="true">REDACTED: $1</span></span>` (index $sub 1) -}}
+      {{- $tail = replace $tail `aria-label="Redacted: "` `aria-label="Redacted"` -}}
+      {{- $tail = replace $tail `>REDACTED: </span>` `>REDACTED</span>` -}}
+      {{- $tail | safeHTML -}}
+    {{- else -}}
+      {{- (printf "<pre%s" $part) | safeHTML -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
