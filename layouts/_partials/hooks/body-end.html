@@ -26,3 +26,29 @@
     }
   })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  (function () {
+    if (!window.mermaid) return;
+    var codes = document.querySelectorAll("pre code.language-mermaid");
+    if (!codes.length) return;
+    codes.forEach(function (code) {
+      var pre = code.closest("pre");
+      if (!pre) return;
+      var host = document.createElement("div");
+      host.className = "mermaid";
+      host.textContent = code.textContent;
+      var container = pre.closest(".highlight") || pre;
+      container.parentNode.replaceChild(host, container);
+    });
+    var isLight = document.documentElement.getAttribute("data-theme") === "light";
+    window.mermaid.initialize({
+      startOnLoad: false,
+      theme: isLight ? "default" : "dark",
+      securityLevel: "loose"
+    });
+    window.mermaid.run({
+      nodes: Array.prototype.slice.call(document.querySelectorAll(".mermaid"))
+    });
+  })();
+</script>
