@@ -281,7 +281,6 @@ body.dossier-body .b--black-10 {
 .dossier-header-panel {
   background: var(--dossier-surface);
   border: 1px solid var(--dossier-border);
-  border-top: 3px solid var(--dossier-accent);
   border-radius: 6px;
   padding: 1.25rem 1.4rem;
   margin-bottom: 2rem;

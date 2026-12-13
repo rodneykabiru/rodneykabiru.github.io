@@ -13,22 +13,9 @@
     {{- $post_class = printf "page-%s" .ContentBaseName -}}
   {{- end -}}
 
-  {{- $caseId := .Params.case_id | default (printf "FILE-%s" (.Date.Format "20060102")) -}}
-  {{- $clearance := .Params.clearance | default site.Params.dossier.default_clearance | default "TLP:CLEAR" -}}
-  {{- $redactionLevel := .Params.redaction_level | default "PARTIAL" -}}
-
   <article class="{{ $post_class }} flex-l dossier-article center ph4 ph5-l flex-wrap justify-between">
     <header class="mt4 w-100">
       <div class="dossier-header-panel">
-        <div class="flex flex-wrap items-center justify-between" style="gap: 0.5rem;">
-          <div class="flex flex-wrap items-center" style="gap: 0.5rem;">
-            <span class="dossier-badge dossier-badge--redacted">{{ $caseId }}</span>
-            <span class="dossier-badge dossier-badge--amber">{{ $clearance }}</span>
-            <span class="dossier-badge">REDACTION: {{ $redactionLevel }}</span>
-          </div>
-          {{- partials.Include "hook.html" ( dict "hook" "article/section-link" "context" . ) -}}
-        </div>
-
         <h1 class="f1 dossier-heading mt3 mb2">
           {{- .Title -}}
         </h1>
@@ -70,12 +57,6 @@
               <dd>{{ lang.Translate "readingTime" $readingTime }} ({{ .WordCount }} words)</dd>
             </div>
           {{ end }}
-          {{- with .Params.scope -}}
-          <div class="dossier-meta-item">
-            <dt>Scope</dt>
-            <dd>{{ . }}</dd>
-          </div>
-          {{- end -}}
         </dl>
       </div>
     </header>

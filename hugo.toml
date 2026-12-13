@@ -2,7 +2,7 @@
 # or let .github/workflows/hugo.yml pass --baseURL automatically on GitHub Actions.
 baseURL = 'https://rodneykabiru.github.io/'
 locale = 'en-us'
-title = 'FIELD NOTES // [REDACTED]'
+title = 'Rodney080 — Security Notes'
 theme = 'ananke'
 
 enableRobotsTXT = true
@@ -26,12 +26,12 @@ summaryLength = 35
 
 [params]
   author = 'rodney080'
-  description = 'Sanitized case files, technical postmortems, and field notes published with sensitive operational data redacted.'
+  description = 'Practical notes on detection engineering, incident response, and securing Windows and cloud systems.'
   mainSections = ['posts']
   date_format = '2006-01-02'
   show_reading_time = true
   reading_speed = 210
-  read_more_copy = 'Open Dossier ->'
+  read_more_copy = 'Read more →'
   body_classes = 'dossier-body'
   background_color_class = 'dossier-hero'
   text_color = 'dossier-text'
@@ -39,9 +39,6 @@ summaryLength = 35
 
   [params.dossier]
     default_theme = 'dark'
-    classification = 'DECLASSIFIED // PUBLIC RELEASE'
-    default_clearance = 'TLP:CLEAR'
-    redaction_notice = 'Operational identifiers, credentials, customer names, and internal network artifacts in these articles have been scrubbed prior to publication.'
 
   [params.ananke]
     show_recent_posts = true
@@ -65,7 +62,7 @@ summaryLength = 35
 
 [menus]
   [[menus.main]]
-    name = 'Dossiers'
+    name = 'Writing'
     pageRef = '/posts'
     weight = 10
 
@@ -75,11 +72,6 @@ summaryLength = 35
     weight = 20
 
   [[menus.main]]
-    name = 'About Me'
+    name = 'About'
     pageRef = '/about'
     weight = 30
-
-  [[menus.main]]
-    name = 'Redaction Policy'
-    pageRef = '/policy'
-    weight = 40

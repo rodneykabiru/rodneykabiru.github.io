@@ -1,7 +1,6 @@
 ---
-title: "FIELD NOTES // [REDACTED]"
-description: "Public engineering logs, postmortems, and operational writeups with sensitive data permanently scrubbed."
-classification: "DECLASSIFIED // PUBLIC ARCHIVE"
+title: "Security Notes"
+description: "Practical write-ups on detection, incident response, and defending Windows and cloud systems."
 ---
 
-Welcome to the public dossier archive. Every article here documents real-world engineering, investigation, and systems work—published with client identifiers, internal hosts, credentials, and raw operational artifacts permanently redacted prior to commit.
+I write about the security work I actually do: incident response, detection engineering, and the small hardening details that make a real difference. No fluff, no vendor slides — just notes worth sharing.

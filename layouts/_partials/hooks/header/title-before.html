@@ -1,5 +1,1 @@
-{{- $page := .page -}}
-{{- $stamp := $page.Params.classification | default site.Params.dossier.classification | default "DECLASSIFIED // PUBLIC RELEASE" -}}
-<div class="dossier-classification-strip">
-  <span>■ {{ $stamp }}</span>
-</div>
+{{- /* No classification banner: the site reads as a normal blog. */ -}}

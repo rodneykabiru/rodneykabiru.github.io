@@ -38,7 +38,7 @@
       var host = document.createElement("div");
       host.className = "mermaid";
       host.textContent = code.textContent;
-      var container = pre.closest(".highlight") || pre;
+      var container = pre.closest(".code-block") || pre.closest(".highlight") || pre;
       container.parentNode.replaceChild(host, container);
     });
     var isLight = document.documentElement.getAttribute("data-theme") === "light";

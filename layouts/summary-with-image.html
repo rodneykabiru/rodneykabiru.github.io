@@ -1,7 +1,5 @@
 {{ $featured_image := partials.Include "func/GetFeaturedImage.html" . }}
 {{ $show_date := partials.Include "func/ShowDate.html" (dict "page" . "key" "show_summary_date") }}
-{{- $caseId := .Params.case_id | default (printf "FILE-%s" (.Date.Format "20060102")) -}}
-{{- $redactionLevel := .Params.redaction_level | default "REDACTED" -}}
 <article class="dossier-card pa4 mb4">
   <div class="flex-column flex-row-ns flex">
     {{ if $featured_image }}
@@ -13,8 +11,6 @@
     {{ end }}
     <div class="w-100{{ if $featured_image }} w-60-ns {{ compare.Conditional (compare.Eq $.Site.Language.Direction "rtl") "pr3-ns" "pl3-ns" }}{{ end }}">
       <div class="dossier-card-meta">
-        <span class="dossier-badge dossier-badge--redacted">{{ $caseId }}</span>
-        <span class="dossier-badge">{{ $redactionLevel }}</span>
         {{ if $show_date }}
           <time {{ fmt.Printf `datetime="%s"` (.Date.Format "2006-01-02T15:04:05Z07:00") | safe.HTMLAttr }}>
             {{- .Date | time.Format (compare.Default "2006-01-02" .Site.Params.date_format) -}}

