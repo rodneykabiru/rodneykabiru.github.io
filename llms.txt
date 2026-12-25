@@ -1,0 +1,42 @@
+# rodney080 — security notes
+
+> Practical notes on detection engineering, incident response, and securing Windows and cloud systems.
+
+I write about the security work I actually do: incident response, detection engineering, and the small hardening details that make a real difference. No fluff, no vendor slides — just notes worth sharing.
+
+## Posts
+
+- [Incident Review: Defending IIS & ASP.NET Clusters Against Unauthenticated Worker-Process Abuse](https://rodneykabiru.github.io/posts/003-defending-iis-aspnet-postmortem/index.md): A defensive breakdown of a remediated IIS/ASP.NET incident: the reconstructed attack chain, a MITRE ATT&CK mapping, which telemetry actually caught it, and why patching must be paired with machine-key rotation. (2026-12-13; tags: incident-response, iis, aspnet, detection-engineering, mitre-attack, attack-chain, windows, viewstate)
+- [Managing CrowdStrike Falcon Across Multiple Tenants (Part 3): Workflows, High-ROI Use Cases & Safe Removal](https://rodneykabiru.github.io/posts/managing-crowdstrike-falcon-part-3-workflows/index.md): Turn day-to-day endpoint drift into a 4-layer workflow (Baseline, Removal, Sweep, Guard), prioritize the seven highest-ROI use cases, and avoid self-inflicted outages. (2026-12-13; tags: crowdstrike, falcon, soc, automation, multitenancy, security-engineering)
+- [Managing CrowdStrike Falcon Across Multiple Tenants (Part 2): API-First Change Management & Guard Rails](https://rodneykabiru.github.io/posts/managing-crowdstrike-falcon-part-2-api-automation/index.md): Why clicking in the console breaks at multi-tenant scale, how to structure idempotent dry-run-first Falcon API scripts, and the API gotchas that bite teams in production. (2026-12-13; tags: crowdstrike, falcon, automation, policy-as-code, multitenancy, security-engineering)
+- [Managing CrowdStrike Falcon Across Multiple Tenants (Part 1): Choosing a Tenancy & Governance Model](https://rodneykabiru.github.io/posts/managing-crowdstrike-falcon-part-1-tenancy-model/index.md): How a small SOC can run one consistent Falcon baseline across a parent company and its subsidiaries — comparing tenancy models and setting the two governance rules that prevent drift. (2026-12-13; tags: crowdstrike, falcon, soc, multitenancy, security-engineering)
+
+## About
+
+- [About](https://rodneykabiru.github.io/about/index.md): A bit about me and the security work I write about.
+
+## Tags
+
+- [aspnet](https://rodneykabiru.github.io/tags/aspnet/)
+- [attack-chain](https://rodneykabiru.github.io/tags/attack-chain/)
+- [automation](https://rodneykabiru.github.io/tags/automation/)
+- [crowdstrike](https://rodneykabiru.github.io/tags/crowdstrike/)
+- [detection-engineering](https://rodneykabiru.github.io/tags/detection-engineering/)
+- [falcon](https://rodneykabiru.github.io/tags/falcon/)
+- [iis](https://rodneykabiru.github.io/tags/iis/)
+- [incident-response](https://rodneykabiru.github.io/tags/incident-response/)
+- [mitre-attack](https://rodneykabiru.github.io/tags/mitre-attack/)
+- [multitenancy](https://rodneykabiru.github.io/tags/multitenancy/)
+- [policy-as-code](https://rodneykabiru.github.io/tags/policy-as-code/)
+- [security-engineering](https://rodneykabiru.github.io/tags/security-engineering/)
+- [soc](https://rodneykabiru.github.io/tags/soc/)
+- [viewstate](https://rodneykabiru.github.io/tags/viewstate/)
+- [windows](https://rodneykabiru.github.io/tags/windows/)
+
+## Feeds and indexes
+
+- [Full text dump (llms-full.txt)](https://rodneykabiru.github.io/llms-full.txt)
+- [RSS feed](https://rodneykabiru.github.io/index.xml)
+- [Sitemap](https://rodneykabiru.github.io/sitemap.xml)
+- [Tags](https://rodneykabiru.github.io/tags/)
+- [About](https://rodneykabiru.github.io/about/)

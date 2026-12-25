@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Parent-managed multi-tenant architecture diagram">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d99b26"/>
+      <stop offset="100%" stop-color="#e05252"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0b0d10"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- Header Badge -->
+  <rect x="64" y="48" width="310" height="32" rx="4" fill="rgba(224,82,82,0.14)" stroke="#e05252" stroke-opacity="0.55"/>
+  <text x="82" y="69" fill="#ff9494" font-family="ui-monospace, Consolas, monospace" font-size="14" letter-spacing="2">SERIES-FALCON-01 // TOPOLOGY</text>
+
+  <!-- Parent Tenant Node -->
+  <rect x="410" y="106" width="380" height="106" rx="8" fill="#13171f" stroke="url(#accent)" stroke-width="2"/>
+  <text x="600" y="144" text-anchor="middle" fill="#f5f2eb" font-family="-apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700">PARENT TENANT HUB</text>
+  <text x="600" y="172" text-anchor="middle" fill="#98a2b3" font-family="ui-monospace, Consolas, monospace" font-size="14">Canonical Policy + API Automation</text>
+  <rect x="498" y="184" width="204" height="18" rx="3" fill="#030405" stroke="#2c333f"/>
+  <text x="600" y="197" text-anchor="middle" fill="#d99b26" font-family="ui-monospace, Consolas, monospace" font-size="11">SINGLE SOURCE OF POLICY</text>
+
+  <!-- Governance Gate -->
+  <rect x="465" y="254" width="270" height="54" rx="6" fill="#181e28" stroke="#d99b26" stroke-width="1.5"/>
+  <text x="600" y="278" text-anchor="middle" fill="#d99b26" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">GOVERNANCE GATE</text>
+  <text x="600" y="297" text-anchor="middle" fill="#e6e3db" font-family="ui-monospace, Consolas, monospace" font-size="12">Parent-Only Policy · Quarterly Admin Audit</text>
+
+  <!-- Connectors -->
+  <line x1="600" y1="212" x2="600" y2="254" stroke="#d99b26" stroke-width="2"/>
+  <path d="M 600 308 L 600 344 M 230 344 L 970 344 M 230 344 L 230 388 M 600 344 L 600 388 M 970 344 L 970 388" fill="none" stroke="#394456" stroke-width="2"/>
+  <circle cx="230" cy="388" r="5" fill="#d99b26"/>
+  <circle cx="600" cy="388" r="5" fill="#d99b26"/>
+  <circle cx="970" cy="388" r="5" fill="#d99b26"/>
+
+  <!-- Child Tenant A -->
+  <rect x="90" y="394" width="280" height="150" rx="8" fill="#12161c" stroke="#2d3646" stroke-width="1.5"/>
+  <text x="230" y="432" text-anchor="middle" fill="#f5f2eb" font-family="-apple-system, Segoe UI, sans-serif" font-size="18" font-weight="600">CHILD TENANT A</text>
+  <rect x="135" y="448" width="190" height="22" rx="3" fill="#030405" stroke="#2c333f"/>
+  <text x="230" y="463" text-anchor="middle" fill="#98a2b3" font-family="ui-monospace, Consolas, monospace" font-size="12">Subsidiary A</text>
+  <text x="230" y="496" text-anchor="middle" fill="#98a2b3" font-family="ui-monospace, Consolas, monospace" font-size="12">Isolated Telemetry</text>
+  <text x="230" y="518" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="12">Local Triage Only</text>
+
+  <!-- Child Tenant B -->
+  <rect x="460" y="394" width="280" height="150" rx="8" fill="#12161c" stroke="#2d3646" stroke-width="1.5"/>
+  <text x="600" y="432" text-anchor="middle" fill="#f5f2eb" font-family="-apple-system, Segoe UI, sans-serif" font-size="18" font-weight="600">CHILD TENANT B</text>
+  <rect x="505" y="448" width="190" height="22" rx="3" fill="#030405" stroke="#2c333f"/>
+  <text x="600" y="463" text-anchor="middle" fill="#98a2b3" font-family="ui-monospace, Consolas, monospace" font-size="12">Subsidiary B</text>
+  <text x="600" y="496" text-anchor="middle" fill="#98a2b3" font-family="ui-monospace, Consolas, monospace" font-size="12">Isolated Telemetry</text>
+  <text x="600" y="518" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="12">Local Triage Only</text>
+
+  <!-- Child Tenant C -->
+  <rect x="830" y="394" width="280" height="150" rx="8" fill="#12161c" stroke="#2d3646" stroke-width="1.5"/>
+  <text x="970" y="432" text-anchor="middle" fill="#f5f2eb" font-family="-apple-system, Segoe UI, sans-serif" font-size="18" font-weight="600">CHILD TENANT C</text>
+  <rect x="875" y="448" width="190" height="22" rx="3" fill="#030405" stroke="#2c333f"/>
+  <text x="970" y="463" text-anchor="middle" fill="#98a2b3" font-family="ui-monospace, Consolas, monospace" font-size="12">Subsidiary C</text>
+  <text x="970" y="496" text-anchor="middle" fill="#98a2b3" font-family="ui-monospace, Consolas, monospace" font-size="12">Isolated Telemetry</text>
+  <text x="970" y="518" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="12">Local Triage Only</text>
+</svg>
